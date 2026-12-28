@@ -25,7 +25,8 @@
     "prebuild": "pnpm format",
     "format": "prettier --write playground/",
     "prepublishOnly": "pnpm build",
-    "playground": "pnpm --filter ./playground dev"
+    "playground": "pnpm --filter ./playground dev",
+    "prepublish": "node scripts/gen.ts"
   },
   "keywords": [
     "theme",
