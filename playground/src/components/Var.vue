@@ -1,8 +1,16 @@
 <template>
   <div :style="inlineStyle" class="flex items-center font-code text-sm" b="b border-base">
-    <div :style="type === 'color' && { color: v }" v-text="key" />
+    <div
+      :style="{
+        ...(type === 'color' && { color: v }),
+        ...(key.includes('background') && { mixBlendMode: 'plus-lighter' })
+      }"
+      v-text="key" />
     <input
-      :style="type === 'color' && { color: v }"
+      :style="{
+        ...(type === 'color' && { color: v }),
+        ...(key.includes('background') && { mixBlendMode: 'plus-lighter' })
+      }"
       class="ml-auto font-code bg-transparent text-right outline-none h-9"
       type="text"
       v-model="v" />

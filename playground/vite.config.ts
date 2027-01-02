@@ -48,7 +48,7 @@ export default defineConfig({
         '@vueuse/core',
         VueRouterAutoImports,
         {
-          pinia: ['defineStore', 'storeToRefs']
+          pinia: ['defineStore']
         }
       ],
       dts: true,
@@ -74,9 +74,7 @@ export default defineConfig({
         linkify: true,
         quotes: '""\'\''
       },
-      markdownItSetup: md => {
-        md.use(prism).use(attrs)
-      }
+      markdownUses: [prism, attrs]
     })
   ]
 })
